@@ -1,0 +1,37 @@
+{
+    "name": "llcu/llc-name",
+    "description": "LLC name rules for LLC University: validation, designators and name comparison.",
+    "version": "1.0.0",
+    "type": "library",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "LLC University",
+            "email": "tech@llcuniversity.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": ">=8.4",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.2"
+    },
+    "suggest": {
+        "ext-intl": "Lets Normalizer::key() fold full-width and other compatibility characters, as the browser build does."
+    },
+    "autoload": {
+        "psr-4": {
+            "LLCU\\LlcName\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "pest"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}

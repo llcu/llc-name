@@ -1,0 +1,21 @@
+{
+  "name": "@llcu/llc-name",
+  "version": "1.0.0",
+  "description": "LLC name rules for LLC University: validation, designators and name comparison.",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./dist/llc-name.js",
+    "./global": "./dist/llc-name.global.js",
+    "./rules.json": "./rules.json"
+  },
+  "files": ["dist", "rules.json", "AGENTS.md", "README.md"],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"tests/js/*.test.mjs\""
+  }
+}

@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+# Left out of Composer and GitHub archives, which is also what `npm install github:...` downloads.
+# Keep dist/, rules.json and AGENTS.md in them.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/tests export-ignore
+/scripts export-ignore
+/examples export-ignore
+/js export-ignore
+/phpunit.xml export-ignore
+/mago.toml export-ignore

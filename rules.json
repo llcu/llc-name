@@ -1,0 +1,37 @@
+{
+    "designators": [
+        "LLC",
+        "L.L.C.",
+        "Limited Liability Company",
+        "Ltd Liability Co.",
+        "Limited Liability Co.",
+        "Ltd Liability Company"
+    ],
+    "designatorSpellings": {
+        "L.L.C": "L.L.C.",
+        "Ltd. Liability Co.": "Ltd Liability Co.",
+        "Ltd. Liability Co": "Ltd Liability Co.",
+        "Ltd. Liability Company": "Ltd Liability Company",
+        "Ltd Liability Co": "Ltd Liability Co.",
+        "Limited Liability Co": "Limited Liability Co."
+    },
+    "prohibitedWords": ["Corporation", "Incorporated", "Corp", "Inc"],
+    "restrictedWords": ["bank", "banking", "government", "police", "insurance"],
+    "length": {
+        "min": 2,
+        "max": 120
+    },
+    "normalization": {
+        "ignoredWords": ["a", "an", "the", "and", "or"]
+    },
+    "messages": {
+        "required": "Enter your LLC's name.",
+        "too_short": "An LLC name needs at least {min} characters.",
+        "too_long": "An LLC name can be at most {max} characters.",
+        "designator_only": "“{designator}” alone isn't a name. Add your company's name before it.",
+        "designator_missing": "End the name with “LLC”, “L.L.C.” or “Limited Liability Company”.",
+        "designator_in_name": "Pick “{designator}” from the list instead of typing it in the name.",
+        "prohibited_word": "“{word}” can't be in an LLC name. It's only for corporations.",
+        "restricted_word": "“{word}” may need approval from a state agency before you can use it."
+    }
+}

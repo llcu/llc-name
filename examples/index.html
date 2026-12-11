@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llc-name example</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; }
+    label { display: block; font-weight: 600; margin-top: 2rem; }
+    .row { display: flex; gap: 0.5rem; }
+    input, select { font: inherit; padding: 0.4rem 0.6rem; }
+    input { flex: 1; box-sizing: border-box; }
+    #name-typed { width: 100%; }
+    .llc-name-messages p { margin: 0.25rem 0 0; font-size: 0.875rem; }
+    .llc-name-error { color: #b42318; }
+    .llc-name-warning { color: #8a5a00; }
+  </style>
+</head>
+<body>
+  <h1>LLC name</h1>
+
+  <label for="name-dropdown">Name, designator from the list</label>
+  <div class="row">
+    <input id="name-dropdown" autocomplete="organization">
+    <select id="designator" aria-label="Designator"></select>
+  </div>
+  <div id="name-dropdown-messages" class="llc-name-messages"></div>
+
+  <label for="name-typed">Name, designator typed</label>
+  <input id="name-typed" autocomplete="organization">
+
+  <!-- A classic script works when this page is opened from disk; see AGENTS.md. -->
+  <script src="../dist/llc-name.global.js"></script>
+  <script>
+    const select = document.getElementById('designator');
+
+    select.append(...LlcName.DESIGNATORS.map((designator) => new Option(designator, designator)));
+
+    LlcName.attach(document.getElementById('name-dropdown'), {
+      designator: 'dropdown',
+      select,
+      container: document.getElementById('name-dropdown-messages'),
+    });
+
+    LlcName.attach(document.getElementById('name-typed'), { designator: 'typed' });
+  </script>
+</body>
+</html>
