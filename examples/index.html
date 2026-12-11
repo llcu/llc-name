@@ -9,40 +9,71 @@
     label { display: block; font-weight: 600; margin-top: 2rem; }
     .row { display: flex; gap: 0.5rem; }
     input, select { font: inherit; padding: 0.4rem 0.6rem; }
-    input { flex: 1; box-sizing: border-box; }
-    #name-typed { width: 100%; }
-    .llc-name-messages p { margin: 0.25rem 0 0; font-size: 0.875rem; }
-    .llc-name-error { color: #b42318; }
-    .llc-name-warning { color: #8a5a00; }
+    input { flex: 1; }
+    .messages p { margin: 0.25rem 0 0; font-size: 0.875rem; }
+    .error { color: #b42318; }
+    .warning { color: #8a5a00; }
   </style>
 </head>
 <body>
   <h1>LLC name</h1>
 
-  <label for="name-dropdown">Name, designator from the list</label>
+  <label for="llc-name">LLC name</label>
   <div class="row">
-    <input id="name-dropdown" autocomplete="organization">
+    <input id="llc-name" autocomplete="organization" aria-describedby="llc-name-messages">
     <select id="designator" aria-label="Designator"></select>
   </div>
-  <div id="name-dropdown-messages" class="llc-name-messages"></div>
-
-  <label for="name-typed">Name, designator typed</label>
-  <input id="name-typed" autocomplete="organization">
+  <div id="llc-name-messages" class="messages" aria-live="polite"></div>
 
   <!-- A classic script works when this page is opened from disk; see AGENTS.md. -->
   <script src="../dist/llc-name.global.js"></script>
   <script>
+    const input = document.getElementById('llc-name');
     const select = document.getElementById('designator');
+    const messages = document.getElementById('llc-name-messages');
+    let isShowing = false;
 
     select.append(...LlcName.DESIGNATORS.map((designator) => new Option(designator, designator)));
 
-    LlcName.attach(document.getElementById('name-dropdown'), {
-      designator: 'dropdown',
-      select,
-      container: document.getElementById('name-dropdown-messages'),
+    /** One message line, in this page's own markup. */
+    const createLine = (text, className) => {
+      const line = document.createElement('p');
+
+      line.className = className;
+      line.textContent = text;
+
+      return line;
+    };
+
+    /** Validate and show the result. */
+    const check = () => {
+      const result = LlcName.validate(input.value, { designator: 'dropdown' });
+
+      messages.replaceChildren(
+        ...result.errors.map(({ message }) => createLine(message, 'error')),
+        ...result.warnings.map(({ message }) => createLine(message, 'warning')),
+      );
+
+      input.setAttribute('aria-invalid', String(!result.valid));
+      isShowing = messages.childElementCount > 0;
+    };
+
+    input.addEventListener('focusout', () => {
+      const found = LlcName.split(input.value);
+
+      if (found) {
+        input.value = found.base;
+        select.value = found.designator;
+      }
+
+      check();
     });
 
-    LlcName.attach(document.getElementById('name-typed'), { designator: 'typed' });
+    input.addEventListener('input', () => {
+      if (isShowing) {
+        check();
+      }
+    });
   </script>
 </body>
 </html>

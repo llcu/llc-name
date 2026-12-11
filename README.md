@@ -1,6 +1,6 @@
 # LLCU - LLC Name
 
-LLC University's LLC name rules in one place, for PHP plugins and for plain-HTML pages:
+LLC University's LLC name rules in one place, for PHP plugins and for JavaScript (plain-HTML mockups, Vue apps). It is an API: it returns data and renders nothing, so each project shows the results in its own UI.
 
 - **Errors**: the corporate words (Corporation, Incorporated, Corp, Inc), a missing or doubled designator, a designator alone, length (2–120 characters).
 - **Warnings**: words that need a state agency's approval (bank, banking, government, police, insurance). They never block.
@@ -70,7 +70,6 @@ The same API in both languages:
 | `LlcName::onlyDesignator( $name )` (`?Designator`) | `isDesignator(name)` (boolean) |
 | `ComparisonKey::of( $name )` | `comparisonKey(name)` |
 | `Designator::values()` | `DESIGNATORS` |
-| | `attach(input, options)`, browser only |
 
 ## Working on it
 

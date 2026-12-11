@@ -86,7 +86,6 @@ for (const [buildName, api] of [
 
     test('rejects an unknown designator context', () => {
       assert.throws(() => api.validate('Acme', { designator: 'select' }), { name: 'TypeError' });
-      assert.throws(() => api.attach({}, { designator: 'select' }), { name: 'TypeError' });
     });
 
     test('keeps the rules frozen', () => {

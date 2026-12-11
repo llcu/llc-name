@@ -2,6 +2,8 @@
 
 LLC University's LLC name rules: prohibited words, restricted words, designators, length, and the comparison key. Use this package whenever a page takes or shows an LLC name, and write no name rules of your own: they live in `rules.json` and the copy here is the one PHP and every other page use.
 
+The package is an API: it returns data and renders nothing. The page owns its markup, styles and wording.
+
 ## Load it
 
 Pick by how the page is opened:
@@ -12,37 +14,30 @@ Pick by how the page is opened:
   <script src="node_modules/@llcu/llc-name/dist/llc-name.global.js"></script>
   ```
 
-- **Served** (a dev server, `npx serve`) or bundled: import the module.
+- **Served** (a dev server, `npx serve`): import the module by path. In a bundled app (Vue, Vite), import the package: `import { validate } from '@llcu/llc-name';`.
 
   ```js
-  import { attach, validate } from './node_modules/@llcu/llc-name/dist/llc-name.js';
+  import { validate, split } from './node_modules/@llcu/llc-name/dist/llc-name.js';
   ```
 
 Both files hold the same API. Never edit or copy them; `npm install github:llcu/llc-name#<tag>` updates them.
 
 ## Wire a name field
 
-`attach()` is the whole job for a form field: it validates when the field loses focus, then live while a message shows, puts messages in an element after the input (linked with `aria-describedby`, `aria-live`), and sets `aria-invalid`.
+The pattern the generators use: validate when the field loses focus, then on every keystroke once a message is showing, so nobody is scolded mid-word. Render `errors` and `warnings` in the page's own markup, in an `aria-live="polite"` element named in the input's `aria-describedby`, and set `aria-invalid` from `result.valid`.
+
+With a designator dropdown beside the field, fill it from `DESIGNATORS` (the six options, in the live site's order), and on focusout move a designator typed into the name ("Acme, LLC") into the dropdown before validating:
 
 ```js
-// Designator picked from a dropdown beside the field (the generators' design).
-const select = document.getElementById('designator');
-select.append(...LlcName.DESIGNATORS.map((d) => new Option(d, d)));
+const found = LlcName.split(input.value);
 
-LlcName.attach(document.getElementById('llc-name'), {
-  designator: 'dropdown',
-  select,
-  container: document.getElementById('llc-name-messages'), // below the name + dropdown row
-});
+if (found) {
+  input.value = found.base;    // "Acme," keeps its comma, so the full name reads "Acme, LLC"
+  select.value = found.designator;
+}
+
+const result = LlcName.validate(input.value, { designator: 'dropdown' });
 ```
-
-With `select`, a designator typed into the name ("Acme, LLC") moves into the dropdown on focusout. Fill the dropdown from `DESIGNATORS` so the six options match the live site, in its order.
-
-Without `container`, messages go right after the input, which lands them inside a row of controls; pass an empty element below the row, and `attach()` makes it the live region and links it.
-
-Options: `designator` (the context, below), `select`, `container`, `messages` (copy by code), `onResult(result)` (e.g. to enable a Continue button on `result.valid`). It returns `{ validate(), destroy() }`.
-
-Style the messages with `.llc-name-messages`, `.llc-name-error`, `.llc-name-warning`.
 
 ## The context
 
