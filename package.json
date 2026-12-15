@@ -1,6 +1,6 @@
 {
   "name": "@llcu/llc-name",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "LLC name rules for LLC University: validation, designators and name comparison.",
   "license": "MIT",
   "repository": {
