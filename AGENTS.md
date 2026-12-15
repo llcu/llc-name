@@ -1,80 +1,18 @@
 # llc-name
 
-LLC University's LLC name rules: prohibited words, restricted words, designators, length, and the comparison key. Use this package whenever a page takes or shows an LLC name, and write no name rules of your own: they live in `rules.json` and the copy here is the one PHP and every other page use.
+LLC name rules for PHP (`src/`) and JavaScript (`js/llc-name.js`), from one `rules.json`. The usage docs live in `README.md`, which ships in both packages.
 
-The package is an API: it returns data and renders nothing. The page owns its markup, styles and wording.
+## Rules
 
-## Load it
+- `rules.json` is the single source of truth for every name rule. A rule change edits it and adds its cases to `tests/cases.json`; the PHP and the JS code read the rules and hold none of their own.
+- PHP and JS stay in parity: the same API, the same codes, the same results for every case in `tests/cases.json`. A change to one language is made in the other in the same commit, and the README's "The same API in both languages" table follows it.
+- `dist/` is built from `js/llc-name.js` and `rules.json`, and committed: Composer installs from the git tag and runs no build, and PHP projects load the browser build from Composer's copy. Rebuild it with every change to either file; `npm test` fails while it is out of date.
+- Within 1.x, changes only add: no renamed or removed class, method, export, code or option. WordPress loads whichever plugin's copy of the package autoloads first, so an older copy must keep working beside newer callers.
 
-Pick by how the page is opened:
+## Done
 
-- **Opened from disk** (`file://`, the usual mockup): browsers refuse ES modules there, so load the classic script. It defines `window.LlcName`.
+A change is done when `npm run build && npm test && composer test && mago lint && mago analyze` passes.
 
-  ```html
-  <script src="node_modules/@llcu/llc-name/dist/llc-name.global.js"></script>
-  ```
+## Versions
 
-- **Served** (a dev server, `npx serve`): import the module by path. In a bundled app (React, Vue, Vite), import the package: `import { validate } from '@llcu/llc-name';`.
-
-  ```js
-  import { validate, split } from './node_modules/@llcu/llc-name/dist/llc-name.js';
-  ```
-
-Both files hold the same API. Never edit or copy them; `npm update @llcu/llc-name` (or `composer update llcu/llc-name`) updates them.
-
-## Wire a name field
-
-The pattern the generators use: validate when the field loses focus, then on every keystroke once a message is showing, so nobody is scolded mid-word. Render `errors` and `warnings` in the page's own markup, in an `aria-live="polite"` element named in the input's `aria-describedby`, and set `aria-invalid` from `result.valid`.
-
-With a designator dropdown beside the field, fill it from `DESIGNATORS` (the six options, in the live site's order), and on focusout move a designator typed into the name ("Acme, LLC") into the dropdown before validating:
-
-```js
-const found = LlcName.split(input.value);
-
-if (found) {
-  input.value = found.base;    // "Acme," keeps its comma, so the full name reads "Acme, LLC"
-  select.value = found.designator;
-}
-
-const result = LlcName.validate(input.value, { designator: 'dropdown' });
-```
-
-## The context
-
-`designator` says where the designator comes from, and decides the designator rules:
-
-| Context | Use when | Rule |
-|---|---|---|
-| `'dropdown'` | A select beside the name field | The name must not end in a designator |
-| `'typed'` | One field for the whole name | The name must end in one |
-| `'none'` (default) | A name search | Either is fine |
-
-## API
-
-| Export | Returns |
-|---|---|
-| `validate(name, { designator, messages })` | `{ valid, errors, warnings }`. Errors block; warnings never do |
-| `split(name)` | `{ base, designator }` for "Acme, LLC" → `{ base: 'Acme,', designator: 'LLC' }`, or `null` |
-| `fullName(name, designator)` | "Acme LLC"; just the name when either is empty |
-| `comparisonKey(name)` | Comparison key: two names with equal keys are not distinguishable to a state ("The Acme Widgets, LLC" and "Acme Widget" → `acme widget`) |
-| `isDesignator(name)` | Whether the name is only a designator |
-| `DESIGNATORS` | The six designators, in dropdown order |
-| `rules` | The raw rules, read-only |
-
-Each error or warning is `{ code, message, word?, designator?, min?, max? }`. Show `message`, or your own copy keyed by `code` through `messages` (placeholders: `{word}`, `{designator}`, `{min}`, `{max}`):
-
-| Code | Kind | When |
-|---|---|---|
-| `required` | error | Empty name |
-| `too_short` / `too_long` | error | Under 2 or over 120 characters |
-| `designator_only` | error | The name is only "LLC" or similar |
-| `designator_in_name` | error | `'dropdown'`: name ends in a designator |
-| `designator_missing` | error | `'typed'`: name ends in none |
-| `prohibited_word` | error | Corporation, Incorporated, Corp, Inc |
-| `restricted_word` | warning | bank, banking, government, police, insurance |
-
-What the package cannot check (show it as copy, not as a rule): whether the name is available, deceptively similar, trademarked, or restricted by a particular state.
-
-## Changing a rule
-
-Edit `rules.json`, add a case to `tests/cases.json`, then `npm run build && npm test && composer test`. A rule change goes in this repo, never in a page.
+Releases are git tags `X.Y.Z`, with no `v`. The tag sets the Composer version, so `composer.json` has no `version`; `package.json` carries it, and the release workflow checks the two match.

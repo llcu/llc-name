@@ -14,7 +14,7 @@
     "./global": "./dist/llc-name.global.js",
     "./rules.json": "./rules.json"
   },
-  "files": ["dist", "rules.json", "AGENTS.md", "README.md"],
+  "files": ["dist", "rules.json", "README.md"],
   "engines": {
     "node": ">=22"
   },

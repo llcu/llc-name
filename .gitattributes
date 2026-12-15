@@ -1,8 +1,9 @@
 * text=auto eol=lf
 
-# Left out of the GitHub archives Composer downloads. Keep dist/, rules.json, AGENTS.md and
-# LICENSE in them: plugins load the browser build from Composer's copy.
+# Left out of the GitHub archives Composer downloads. Keep dist/, rules.json, README.md and
+# LICENSE in them: PHP projects load the browser build from Composer's copy.
 /.gitattributes export-ignore
+/AGENTS.md export-ignore
 /.github export-ignore
 /.gitignore export-ignore
 /tests export-ignore
