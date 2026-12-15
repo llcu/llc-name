@@ -1,8 +1,10 @@
-# Publishes @llcu/llc-name to npm when a release tag (X.Y.Z, no "v") is pushed.
+# Stages @llcu/llc-name on npm when a release tag (X.Y.Z, no "v") is pushed. The version goes
+# live once the llcu npm account approves it with 2FA under Staged Packages on npmjs.com.
 # Packagist needs no step: its GitHub webhook reads the same tag.
 #
 # npm authenticates this workflow through trusted publishing (OIDC), so there is no npm token
-# secret. The trusted publisher on npmjs.com must name this repository and `release.yml`.
+# secret. The trusted publisher on npmjs.com must name this repository and `release.yml`, and
+# allows only `npm stage publish`.
 
 name: Release
 
@@ -33,7 +35,7 @@ jobs:
         with:
           node-version: '24'
 
-      # Trusted publishing needs npm 11.5.1 or later; the major stays pinned.
+      # Staged publishing needs npm 11.15.0 or later; the major stays pinned.
       - run: npm install --global npm@11
 
       - name: Check the tag matches package.json
@@ -52,5 +54,4 @@ jobs:
       # Also fails when dist/ is not built from the current source and rules.
       - run: npm test
 
-      # Trusted publishing adds the provenance statement.
-      - run: npm publish
+      - run: npm stage publish
