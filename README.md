@@ -76,4 +76,4 @@ mago lint && mago analyze
 
 `dist/` is committed, since Composer installs from the git tag and runs no build. A rule change: edit `rules.json`, add its cases to `tests/cases.json`, build, run both suites.
 
-A release: bump `version` in `package.json`, commit, then tag `X.Y.Z` (no `v`, as in us-states) and push the tag. Packagist reads the tag through its webhook; [`release.yml`](.github/workflows/release.yml) runs both suites and publishes to npm. The tag sets the Composer version, so `composer.json` has none.
+A release: bump `version` in `package.json`, commit, then tag `X.Y.Z` (no `v`, as in us-states) and push the tag. Packagist reads the tag through its webhook; [`release.yml`](.github/workflows/release.yml) runs both suites and stages the version on npm. Approve it with 2FA under **Staged Packages** on npmjs.com (or `npm stage approve <id>`); until then Packagist has the new version and npm doesn't. The tag sets the Composer version, so `composer.json` has none.
