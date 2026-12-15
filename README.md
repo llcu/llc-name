@@ -1,6 +1,6 @@
 # LLCU - LLC Name
 
-LLC University's LLC name rules in one place, for PHP plugins and for JavaScript (plain-HTML mockups, Vue apps). It is an API: it returns data and renders nothing, so each project shows the results in its own UI.
+LLC University's LLC name rules in one place, for PHP plugins and for JavaScript (plain-HTML mockups, React and Vue apps). It is an API: it returns data and renders nothing, so each project shows the results in its own UI.
 
 - **Errors**: the corporate words (Corporation, Incorporated, Corp, Inc), a missing or doubled designator, a designator alone, length (2–120 characters).
 - **Warnings**: words that need a state agency's approval (bank, banking, government, police, insurance). They never block.
@@ -8,12 +8,10 @@ LLC University's LLC name rules in one place, for PHP plugins and for JavaScript
 
 Source: [How to name your LLC](https://www.llcuniversity.com/llc-name/). The rules live in [`rules.json`](rules.json); PHP reads it and the browser build inlines it.
 
-## In a mockup (HTML + JavaScript)
-
-Needs read access to the `llcu` GitHub organization (an SSH key or `gh auth login`).
+## In a mockup or a React or Vue app (JavaScript)
 
 ```bash
-npm install github:llcu/llc-name#1.0.0
+npm install @llcu/llc-name
 ```
 
 Add this line to the mockup's `CLAUDE.md`, so Claude Code uses the package instead of writing the rules again:
@@ -26,16 +24,11 @@ LLC name fields: read `node_modules/@llcu/llc-name/AGENTS.md` and use the packag
 
 ## In a plugin (PHP 8.4+)
 
-Add the repository and require it, as with `llcu/us-states`:
-
-```json
-"repositories": [
-    { "type": "vcs", "url": "https://github.com/llcu/llc-name" }
-],
-"require": {
-    "llcu/llc-name": "^1.0"
-}
+```bash
+composer require llcu/llc-name
 ```
+
+A WordPress page that also needs the browser build can load `vendor/llcu/llc-name/dist/llc-name.global.js`, so one `composer.lock` pins the rules for PHP and JavaScript.
 
 ```php
 use LLCU\LlcName\ComparisonKey;
@@ -81,4 +74,6 @@ composer test    # the same cases against PHP
 mago lint && mago analyze
 ```
 
-`dist/` is committed, since `npm install` from GitHub runs no build. A rule change: edit `rules.json`, add its cases to `tests/cases.json`, build, run both suites. A release: bump `version` in `composer.json` and `package.json`, commit, tag `X.Y.Z` (no `v`, as in us-states).
+`dist/` is committed, since Composer installs from the git tag and runs no build. A rule change: edit `rules.json`, add its cases to `tests/cases.json`, build, run both suites.
+
+A release: bump `version` in `package.json`, commit, then tag `X.Y.Z` (no `v`, as in us-states) and push the tag. Packagist reads the tag through its webhook; [`release.yml`](.github/workflows/release.yml) runs both suites and publishes to npm. The tag sets the Composer version, so `composer.json` has none.

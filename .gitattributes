@@ -1,8 +1,9 @@
 * text=auto eol=lf
 
-# Left out of Composer and GitHub archives, which is also what `npm install github:...` downloads.
-# Keep dist/, rules.json and AGENTS.md in them.
+# Left out of the GitHub archives Composer downloads. Keep dist/, rules.json, AGENTS.md and
+# LICENSE in them: plugins load the browser build from Composer's copy.
 /.gitattributes export-ignore
+/.github export-ignore
 /.gitignore export-ignore
 /tests export-ignore
 /scripts export-ignore

@@ -14,13 +14,13 @@ Pick by how the page is opened:
   <script src="node_modules/@llcu/llc-name/dist/llc-name.global.js"></script>
   ```
 
-- **Served** (a dev server, `npx serve`): import the module by path. In a bundled app (Vue, Vite), import the package: `import { validate } from '@llcu/llc-name';`.
+- **Served** (a dev server, `npx serve`): import the module by path. In a bundled app (React, Vue, Vite), import the package: `import { validate } from '@llcu/llc-name';`.
 
   ```js
   import { validate, split } from './node_modules/@llcu/llc-name/dist/llc-name.js';
   ```
 
-Both files hold the same API. Never edit or copy them; `npm install github:llcu/llc-name#<tag>` updates them.
+Both files hold the same API. Never edit or copy them; `npm update @llcu/llc-name` (or `composer update llcu/llc-name`) updates them.
 
 ## Wire a name field
 

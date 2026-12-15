@@ -1,9 +1,8 @@
 {
     "name": "llcu/llc-name",
     "description": "LLC name rules for LLC University: validation, designators and name comparison.",
-    "version": "1.0.0",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "authors": [
         {
             "name": "LLC University",

@@ -1,9 +1,13 @@
 {
   "name": "@llcu/llc-name",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "LLC name rules for LLC University: validation, designators and name comparison.",
-  "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/llcu/llc-name.git"
+  },
+  "homepage": "https://github.com/llcu/llc-name#readme",
   "type": "module",
   "exports": {
     ".": "./dist/llc-name.js",
@@ -13,6 +17,9 @@
   "files": ["dist", "rules.json", "AGENTS.md", "README.md"],
   "engines": {
     "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

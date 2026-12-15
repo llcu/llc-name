@@ -1,0 +1,56 @@
+# Publishes @llcu/llc-name to npm when a release tag (X.Y.Z, no "v") is pushed.
+# Packagist needs no step: its GitHub webhook reads the same tag.
+#
+# npm authenticates this workflow through trusted publishing (OIDC), so there is no npm token
+# secret. The trusted publisher on npmjs.com must name this repository and `release.yml`.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl
+          coverage: none
+
+      # No registry-url: it would set NODE_AUTH_TOKEN and skip trusted publishing.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      # Trusted publishing needs npm 11.5.1 or later; the major stays pinned.
+      - run: npm install --global npm@11
+
+      - name: Check the tag matches package.json
+        run: |
+          version="$(node --print "require('./package.json').version")"
+
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version."
+            exit 1
+          fi
+
+      - run: composer install --no-interaction --no-progress
+
+      - run: composer test
+
+      # Also fails when dist/ is not built from the current source and rules.
+      - run: npm test
+
+      # Trusted publishing adds the provenance statement.
+      - run: npm publish
